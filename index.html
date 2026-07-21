@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI ERP Copilot — Enterprise Platform</title>
+  
+  <!-- Modern Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar">
+      <div class="brand-header">
+        <div class="brand-logo">AI</div>
+        <div>
+          <div class="brand-title">ERP COPILOT</div>
+          <div style="font-size: 10px; color: var(--text-muted); font-weight: 500;">ENTERPRISE V3.5</div>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-section-title">Core Operating System</div>
+        <a href="#" class="nav-item active" data-view="dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          Executive Dashboard
+        </a>
+        <a href="#" class="nav-item" data-view="copilot">
+          <i data-lucide="message-square-code"></i>
+          AI Copilot Chat & Voice
+        </a>
+        <a href="#" class="nav-item" data-view="agents">
+          <i data-lucide="git-fork"></i>
+          Multi-Agent (LangGraph)
+        </a>
+
+        <div class="nav-section-title">Intelligence Modules</div>
+        <a href="#" class="nav-item" data-view="rag">
+          <i data-lucide="file-search"></i>
+          RAG Document AI Studio
+        </a>
+        <a href="#" class="nav-item" data-view="sql">
+          <i data-lucide="database"></i>
+          AI SQL Generator & BI
+        </a>
+        <a href="#" class="nav-item" data-view="simulator">
+          <i data-lucide="cpu"></i>
+          Digital Twin Simulator
+        </a>
+
+        <div class="nav-section-title">Enterprise Infrastructure</div>
+        <a href="#" class="nav-item" data-view="connectors">
+          <i data-lucide="link"></i>
+          ERP Connectors (6 Systems)
+        </a>
+        <a href="#" class="nav-item" data-view="audit">
+          <i data-lucide="shield-check"></i>
+          RBAC & Audit Trail
+        </a>
+      </nav>
+
+      <!-- Active User & Role Switcher -->
+      <div class="user-role-card">
+        <span class="role-badge" id="user-role-badge">CFO</span>
+        <div style="font-size: 13px; font-weight: 600; color: var(--text-primary);">Alex Mercer</div>
+        <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 8px;">alex.mercer@enterprise.com</div>
+        <select class="role-select" id="role-selector">
+          <option value="CFO">CFO (Executive Admin)</option>
+          <option value="HR_DIRECTOR">HR Director</option>
+          <option value="SUPPLY_CHAIN">Supply Chain Manager</option>
+          <option value="AUDITOR">Auditor / Compliance</option>
+          <option value="EMPLOYEE">Standard Employee</option>
+        </select>
+      </div>
+    </aside>
+
+    <!-- Main Content View Container -->
+    <main id="main-content">
+      
+      <!-- Top Header -->
+      <header id="top-header">
+        <div class="header-title">
+          <h1 id="view-title-text">Executive ERP Dashboard</h1>
+          <div class="status-indicator">
+            <span class="status-dot"></span>
+            6 ERP Adapters Online
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button class="btn-icon" title="Global Search">
+            <i data-lucide="search"></i>
+          </button>
+          <button class="btn-icon" title="Notifications">
+            <i data-lucide="bell"></i>
+          </button>
+          <button class="btn-primary" onclick="document.querySelector('[data-view=copilot]').click()">
+            <i data-lucide="sparkles"></i>
+            Ask AI Copilot
+          </button>
+        </div>
+      </header>
+
+      <!-- VIEW 1: EXECUTIVE DASHBOARD -->
+      <section class="view-pane active" id="view-dashboard">
+        <!-- 4 Top KPI Cards -->
+        <div class="grid-4">
+          <div class="card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Monthly Revenue</span>
+              <div class="kpi-icon" style="background: rgba(99,102,241,0.15); color: var(--primary);">💰</div>
+            </div>
+            <div class="kpi-value">$21.0M</div>
+            <div class="kpi-trend trend-up"><i data-lucide="arrow-up-right"></i> +12.4% vs last month</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">Overdue Invoices</span>
+              <div class="kpi-icon" style="background: rgba(244,63,94,0.15); color: var(--rose-accent);">⚠️</div>
+            </div>
+            <div class="kpi-value" id="kpi-overdue-val">$140.5k</div>
+            <div class="kpi-trend trend-down" id="kpi-overdue-count">2 Invoices Pending</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">GPU Stock Alert</span>
+              <div class="kpi-icon" style="background: rgba(6,182,212,0.15); color: var(--cyan-accent);">🏭</div>
+            </div>
+            <div class="kpi-value">14 Units</div>
+            <div class="kpi-trend trend-down"><i data-lucide="alert-circle"></i> Below reorder threshold (25)</div>
+          </div>
+
+          <div class="card kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-title">ERP API Health Uptime</span>
+              <div class="kpi-icon" style="background: rgba(16,185,129,0.15); color: var(--emerald-accent);">⚡</div>
+            </div>
+            <div class="kpi-value">99.85%</div>
+            <div class="kpi-trend trend-up"><i data-lucide="check-circle-2"></i> SAP & Oracle synced</div>
+          </div>
+        </div>
+
+        <!-- 2 Main Analytics Charts -->
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size: 15px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="trending-up" style="color: var(--primary);"></i> Revenue vs Operational Expenses ($M)
+            </h3>
+            <div style="height: 280px;">
+              <canvas id="chart-revenue-vs-expense"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 15px; margin-bottom: 16px; display: flex; align-items: center; gap: 8px;">
+              <i data-lucide="check-square" style="color: var(--emerald-accent);"></i> Pending Approvals & AI Recommendations
+            </h3>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <strong style="font-size: 13.5px;">Apex Cloud Infrastructure ($48,500)</strong>
+                  <span style="color: var(--rose-accent); font-size: 11px; font-weight: 600;">Overdue</span>
+                </div>
+                <p style="font-size: 12px; color: var(--text-secondary);">AI Recommendation: Execute wire transfer to maintain cloud compute SLA.</p>
+              </div>
+
+              <div style="background: rgba(255,255,255,0.03); border: 1px solid var(--border-color); padding: 14px; border-radius: 8px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 4px;">
+                  <strong style="font-size: 13.5px;">Sarah Jenkins — Annual Leave Request</strong>
+                  <span style="color: var(--amber-accent); font-size: 11px; font-weight: 600;">HR Pending</span>
+                </div>
+                <p style="font-size: 12px; color: var(--text-secondary);">AI Recommendation: Approve. Coverage assigned to David Miller.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: AI COPILOT CHAT & VOICE -->
+      <section class="view-pane" id="view-copilot">
+        <div class="copilot-container">
+          <div class="chat-main">
+            <div class="chat-header">
+              <div style="display: flex; align-items: center; gap: 10px;">
+                <div class="brand-logo" style="width: 28px; height: 28px; font-size: 14px;">AI</div>
+                <div>
+                  <strong style="font-size: 14px;">AI ERP Copilot</strong>
+                  <div style="font-size: 11px; color: var(--text-muted);">Multi-Agent LangGraph System</div>
+                </div>
+              </div>
+              <canvas id="voice-visualizer" style="width: 140px; height: 32px;"></canvas>
+            </div>
+
+            <div class="chat-messages" id="chat-messages-list">
+              <div class="chat-bubble bot">
+                👋 Hello Alex! I am your <strong>Enterprise AI ERP Copilot</strong> powered by a multi-agent LangGraph orchestrator. I am connected live to your SAP, Oracle, MS Dynamics, Odoo, ERPNext, and NetSuite systems.
+                <br><br>
+                How can I assist your business today?
+              </div>
+            </div>
+
+            <!-- Quick Suggestions -->
+            <div class="suggestion-chips">
+              <div class="chip">💰 Show overdue invoices</div>
+              <div class="chip">🏭 Check GPU stock levels</div>
+              <div class="chip">👥 Pending leave requests</div>
+              <div class="chip">⚡ Run ERP health ping</div>
+            </div>
+
+            <div class="chat-input-bar">
+              <button class="btn-voice" id="voice-btn" title="Voice Assistant (Speech-to-Text)">
+                <i data-lucide="mic"></i>
+              </button>
+              <input type="text" id="chat-input" placeholder="Ask AI Copilot (e.g. 'Show overdue invoices' or 'Check GPU stock levels')...">
+              <button class="btn-primary" id="chat-send-btn">
+                <i data-lucide="send"></i>
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: MULTI-AGENT (LANGGRAPH) -->
+      <section class="view-pane" id="view-agents">
+        <div class="card" style="margin-bottom: 20px;">
+          <h2 style="font-size: 16px; margin-bottom: 6px;">LangGraph Multi-Agent Architecture</h2>
+          <p style="font-size: 13px; color: var(--text-secondary);">Stateful DAG graph directing requests from Executive Agent to domain specialists.</p>
+        </div>
+
+        <div class="dag-container">
+          <div style="text-align: center; color: var(--text-primary);">
+            <div style="font-size: 40px; margin-bottom: 10px;">👑</div>
+            <strong style="font-size: 16px;">Executive Agent (Central Planner)</strong>
+            <p style="font-size: 12px; color: var(--cyan-accent); margin-top: 4px;">⬇️ Intent Detection ➡️ Permission Check ➡️ Specialist Agent Dispatch</p>
+          </div>
+        </div>
+
+        <div class="agent-card-grid" id="agent-cards-grid">
+          <!-- Filled dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- VIEW 4: RAG DOCUMENT AI STUDIO -->
+      <section class="view-pane" id="view-rag">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size: 15px; margin-bottom: 12px;">📁 Ingested Document Knowledge Base</h3>
+            <div id="rag-doc-list"></div>
+            <button class="btn-primary" id="rag-upload-area" style="margin-top: 12px; width: 100%; justify-content: center;">
+              <i data-lucide="upload-cloud"></i>
+              Ingest & Vectorize New Document
+            </button>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 15px; margin-bottom: 12px;">🔍 Semantic Vector Search</h3>
+            <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+              <input type="text" id="rag-search-input" style="flex:1; background:var(--bg-primary); border:1px solid var(--border-color); color:white; padding:10px; border-radius:6px;" placeholder="Search SLA, EBITDA, or audit findings...">
+              <button class="btn-primary" id="rag-search-btn">Search</button>
+            </div>
+            <div id="rag-results-container"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: AI SQL GENERATOR -->
+      <section class="view-pane" id="view-sql">
+        <div class="card" style="margin-bottom: 20px;">
+          <h3 style="font-size: 15px; margin-bottom: 12px;">Natural Language to SQL Query Engine</h3>
+          <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+            <input type="text" id="sql-query-input" style="flex:1; background:var(--bg-primary); border:1px solid var(--border-color); color:white; padding:12px; border-radius:6px; font-size:14px;" placeholder="Ask in natural language (e.g. 'Show invoices greater than 15000')...">
+            <button class="btn-primary" id="sql-generate-btn">
+              <i data-lucide="play"></i> Translate & Execute
+            </button>
+          </div>
+
+          <div class="code-terminal">
+            <div style="color: var(--text-muted); font-size: 11px; margin-bottom: 6px;">-- Generated SQL Query</div>
+            <pre><code id="sql-output-code">SELECT id, vendor, amount, status, erp FROM invoices WHERE amount > 15000;</code></pre>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="font-size: 15px; margin-bottom: 12px;">Execution Results</h3>
+          <div id="sql-table-result">
+            <p style="font-size: 13px; color: var(--text-secondary);">Click 'Translate & Execute' to query the mock PostgreSQL database.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 6: ERP CONNECTORS HUB -->
+      <section class="view-pane" id="view-connectors">
+        <div class="erp-grid" id="erp-connectors-grid">
+          <!-- Filled dynamically by app.js -->
+        </div>
+      </section>
+
+      <!-- VIEW 7: DIGITAL TWIN SIMULATOR -->
+      <section class="view-pane" id="view-simulator">
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="font-size: 15px; margin-bottom: 16px;">Enterprise Scenario Parameters</h3>
+            
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 13px; display: flex; justify-content: space-between;">
+                <span>Inflation Rate Impact</span>
+                <strong id="val-inflation">3.5%</strong>
+              </label>
+              <input type="range" id="sim-inflation" min="0" max="15" step="0.5" value="3.5" style="width:100%; margin-top:6px;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 13px; display: flex; justify-content: space-between;">
+                <span>Headcount Growth Rate</span>
+                <strong id="val-headcount">10%</strong>
+              </label>
+              <input type="range" id="sim-headcount" min="0" max="40" step="1" value="10" style="width:100%; margin-top:6px;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 13px; display: flex; justify-content: space-between;">
+                <span>Supply Chain Lead Time Delay</span>
+                <strong id="val-delay">14 days</strong>
+              </label>
+              <input type="range" id="sim-delay" min="0" max="60" step="1" value="14" style="width:100%; margin-top:6px;">
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label style="font-size: 13px; display: flex; justify-content: space-between;">
+                <span>Raw Material Cost Delta</span>
+                <strong id="val-cost">5%</strong>
+              </label>
+              <input type="range" id="sim-cost" min="-10" max="30" step="1" value="5" style="width:100%; margin-top:6px;">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size: 15px; margin-bottom: 16px;">Simulated Business Metrics</h3>
+            <div class="grid-4" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 16px;">
+              <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 11px; color: var(--text-secondary);">Projected EBITDA</div>
+                <div style="font-size: 20px; font-weight: 700; color: var(--emerald-accent);" id="sim-ebitda">$38.25M</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 11px; color: var(--text-secondary);">Cash Runway</div>
+                <div style="font-size: 20px; font-weight: 700; color: var(--cyan-accent);" id="sim-runway">15.3 Mos</div>
+              </div>
+              <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; text-align: center;">
+                <div style="font-size: 11px; color: var(--text-secondary);">Stockout Risk</div>
+                <div style="font-size: 20px; font-weight: 700; color: var(--rose-accent);" id="sim-risk">10.5%</div>
+              </div>
+            </div>
+
+            <div style="height: 220px;">
+              <canvas id="chart-digital-twin"></canvas>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 8: SECURITY & AUDIT LOGS -->
+      <section class="view-pane" id="view-audit">
+        <div class="card">
+          <h3 style="font-size: 15px; margin-bottom: 12px;">Immutable Enterprise Audit Log (SOC2 / GDPR Compliant)</h3>
+          <div class="data-table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Log ID</th>
+                  <th>User Email</th>
+                  <th>Action Executed</th>
+                  <th>Agent Module</th>
+                  <th>Result</th>
+                  <th>Timestamp</th>
+                  <th>Cryptographic Hash</th>
+                </tr>
+              </thead>
+              <tbody id="audit-table-body">
+                <!-- Filled dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+  </script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
